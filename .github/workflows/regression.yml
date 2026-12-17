@@ -1,0 +1,18 @@
+name: Regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: |
+          curl -fsSL https://repo.maven.apache.org/maven2/org/firstinspires/ftc/RobotCore/12.0.0/RobotCore-12.0.0.aar -o robot.aar
+          unzip -p robot.aar classes.jar > robot.jar
+          ROBOTCORE_JAR="$PWD/robot.jar" bash tests/check.sh
+          node tests/editor.js

@@ -1,4 +1,4 @@
-# Syrup Pathing · 0.10 beta
+# Syrup Pathing · 0.11 beta
 
 A Java follower, field editor and supervised calibration tools for FTC mecanum robots. **Experimental.** Android builds and software simulations have passed. Robot accuracy, live hub behavior and hardware safety still need field testing.
 
@@ -43,3 +43,8 @@ Record battery voltage, hardware revision, tuning values and repeated endpoint e
 ## Feedback
 
 Use Issues for reproducible bugs or feature requests. Remove team-specific routes, personal information, credentials and network details from attachments. The FIRST SDK retains its own terms in FIRST-SDK-LICENSE.txt. No separate distribution license has been chosen for the original Syrup code.
+
+
+## Pilot beta
+
+Read [Pilot instructions](https://syruppathing.com/tuning.html#pilot) before testing. Use the separate Hand pivot and Path tests TeleOps. Open http://192.168.43.1:8080/pilot on the default hub network. Results are saved locally for review and never automatically applied. Validate each change before enabling. The new cubic editor export requires this release or later. Physical validation is pending.
