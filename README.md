@@ -1,0 +1,29 @@
+# Syrup Pathing · 0.10 beta
+
+A Java follower, field editor and supervised calibration tools for FTC mecanum robots. **Experimental.** Android builds and software simulations have passed. Robot accuracy, live hub behavior and hardware safety still need field testing.
+
+[Visualizer](https://syruppathing.com/editor) · [Tutorial](https://syruppathing.com/editor.html#tutorial) · [Setup](https://syruppathing.com/setup.html) · [Tuning](https://syruppathing.com/tuning.html) · [Downloads](https://syruppathing.com/downloads.html)
+
+## Install
+
+1. Start with a separate copy of the official [FTC Robot Controller SDK 12.0](https://github.com/FIRST-Tech-Challenge/FtcRobotController/tree/v12.0). This repository contains the TeamCode overlay. The complete Android Studio starter is on the downloads page.
+2. Merge TeamCode/src/main/java and TeamCode/src/main/assets into the corresponding folders. Avoid duplicates from the local JAR distribution. Use JDK 17 or 21, SDK Platform 30 and the SDK Gradle wrapper.
+3. Set your hardware names, directions and pod offsets in RobotConfig.java. Leave CHECKED false. Build with `./gradlew :TeamCode:assembleDebug`. Back up the robot before installing the app.
+4. Check the signs and scale of forward, left and counterclockwise motion manually using Pose check. Verify wheel directions on stands. Resolve all discrepancies before enabling powered tests. Clear the area and have a spotter and an operator ready to stop.
+5. The example FirstAuto is disabled. Review its power limits, starting pose and mechanisms before enabling. The editor exports AutoPlans.java into the syrup package. Implement mechanism markers before running. The default Pinpoint examples assume a mecanum drivetrain with X rollers.
+
+## Layout
+
+- TeamCode/src/main/java/syrup contains the follower, motion profile, plans and odometry adapters. Poses use inches and CCW degrees from positive X.
+- TeamCode/src/main/java/org/firstinspires/ftc/teamcode/syrup contains OpModes, calibration and hub web handlers.
+- TeamCode/src/main/assets contains the robot-hosted dashboard. Connect only on your trusted hub network. A driver must approve proposed trial gains and hold the corresponding controls.
+- web contains the standalone visualizer and simulated replay viewer. Serve this folder as the web root with `python3 -m http.server 8000 --directory web`. Full docs and downloads are on the public site.
+- tests contains simulations and generated plan fixtures. Run `bash tests/check.sh` with JAVA_HOME set and the FTC RobotCore classes.jar as ROBOTCORE_JAR.
+
+## Test plan
+
+Record battery voltage, hardware revision, tuning values and repeated endpoint errors. Compare a straight, left strafe and curved route under the same limits. Test release, stop, sensor failure and pose recovery before combining actions. The editor models geometry, not traction. Do not assume a clear preview guarantees clearance.
+
+## Feedback
+
+Use Issues for reproducible bugs or feature requests. Remove team-specific routes, personal information, credentials and network details from attachments. The FIRST SDK retains its own terms in FIRST-SDK-LICENSE.txt. No separate distribution license has been chosen for the original Syrup code.
