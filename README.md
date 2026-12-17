@@ -4,7 +4,23 @@ A Java follower, field editor and supervised calibration tools for FTC mecanum r
 
 [Visualizer](https://syruppathing.com/editor) · [Tutorial](https://syruppathing.com/editor.html#tutorial) · [Setup](https://syruppathing.com/setup.html) · [Tuning](https://syruppathing.com/tuning.html) · [Downloads](https://syruppathing.com/downloads.html)
 
-## Install
+## Clone the complete Android Studio project
+
+Choose **File → New → Project from Version Control** and paste the [Quickstart](https://github.com/TeamWafflesJordan/SyrupQuickstart) URL below into the Git URL field.
+
+```text
+https://github.com/TeamWafflesJordan/SyrupQuickstart.git
+```
+
+Or run this in a terminal, then open the cloned folder in Android Studio.
+
+```sh
+git clone https://github.com/TeamWafflesJordan/SyrupQuickstart.git
+```
+
+The Quickstart includes the FTC SDK and Gradle wrapper. The instructions below are for teams adding the library to their own SDK checkout.
+
+## Install the TeamCode overlay
 
 1. Start with a separate copy of the official [FTC Robot Controller SDK 12.0](https://github.com/FIRST-Tech-Challenge/FtcRobotController/tree/v12.0). This repository contains the TeamCode overlay. The complete Android Studio starter is on the downloads page.
 2. Merge TeamCode/src/main/java and TeamCode/src/main/assets into the corresponding folders. Avoid duplicates from the local JAR distribution. Use JDK 17 or 21, SDK Platform 30 and the SDK Gradle wrapper.
