@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="studio.css"><body>
 <header><a href="https://syruppathing.com/index.html" class="brand"><img src="/drop-64.png" alt="" width="28" height="28">Syrup <span>Visualizer</span></a>
 <details class="menu"><summary>File</summary><div><button id="tour10">Guided tutorial</button><a href="https://github.com/TeamWafflesJordan/SyrupPathing/issues">Feedback ↗</a><button id="load">Open JSON</button><button id="share10">Copy project link</button><button id="save">Save JSON</button><a href="https://syruppathing.com/index.html">Home</a><a href="https://syruppathing.com/docs.html">Java guide</a><a href="https://syruppathing.com/tuning.html">Tuning</a><a href="https://syruppathing.com/downloads.html">Downloads</a></div></details>
-<small id="saved"></small><div class="push"></div><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v1"/></svg></button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="focusMode" title="Toggle full field" aria-label="Toggle full field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="gold" id="exportJava"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export Java</button></header>
+<button id="composer12" style="color:#ffc45c">Composer</button><small id="saved"></small><div class="push"></div><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v1"/></svg></button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="focusMode" title="Toggle full field" aria-label="Toggle full field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="gold" id="exportJava"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export Java</button></header>
 <main><aside class="left"><div class="pad"><section><h2>Routes</h2><div class="push"></div><button id="newAuto" title="New route" aria-label="New route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></section>
 <section><select aria-label="Route" id="route"></select><button id="duplicate" title="Duplicate route" aria-label="Duplicate route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><button id="deleteAuto" title="Delete route" aria-label="Delete route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></section></div>
 <div class="pad"><section><input id="routeName" maxlength="36" aria-label="Route name"><input type="color" id="color" aria-label="Path color"></section><label><input type="checkbox" id="overlay10" checked> Show other routes</label><select id="examples10" aria-label="Example routes"><option>+ Example route</option><option>Straight 12</option><option>Left strafe</option><option>Turn through a bend</option><option>Intake and park</option></select><details><summary>Routes &amp; import</summary><div class="inner">
@@ -41,7 +41,22 @@
 <textarea id="runs" aria-label="Measured runs" placeholder="Distance, time, ramp time, brake distance" style="height:75px"></textarea><section><button id="fit">Estimate</button><button id="apply" disabled>Apply to auto</button></section><small id="fitResult">Uses median measurements with a 20% margin. Review before applying.</small></details>
 </aside></main><input hidden type=file id="file" accept=".json"><input hidden type=file id="picture" accept="image/png,image/jpeg,image/webp">
 <div id="menu11" hidden style="position:fixed;z-index:100;background:#171a22;padding:8px;border:1px solid #484850;border-radius:12px"><button id="add11">Extend here</button><button onclick="$('copy11').click()">Copy route</button><button onclick="$('paste11').click()">Paste route</button></div>
-<style>#order11 section{gap:4px;margin:5px 0}#order11 span{flex:1;cursor:grab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#order11 button{padding:4px 8px}#menu11 button{display:block;width:100%}</style><script>
+<style>#order11 section{gap:4px;margin:5px 0}#order11 span{flex:1;cursor:grab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#order11 button{padding:4px 8px}#menu11 button{display:block;width:100%}</style><style>
+#compose12{background:#15151e;color:#f8f7ff;border:1px solid #393944;border-radius:18px;width:min(910px,94vw);padding:22px;max-height:88vh;overflow:auto;font:14px/1.5 system-ui}
+#compose12::backdrop{background:#090913bb}#compose12 p,#compose12 small{color:#bbbaca}#compose12 section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#compose12 h2{font-size:21px;margin:0 auto 0 0}#compose12 button,#compose12 select,#compose12 input{font:inherit;color:inherit;background:#242531;border:1px solid #3b3b49;border-radius:8px;padding:8px;height:auto;width:auto;max-width:100%}#compose12 input{width:82px;display:block}#compose12 button:hover{border-color:#ffc45c}#compose12 .gold{background:#ffc45c;color:#221906;font-weight:650}#compose12 article{background:#101018;padding:14px;border-left:3px solid #78dccb;margin:10px 0;border-radius:8px}#compose12 strong{margin-right:auto}#compose12 label{font-size:12px;color:#cbcbd6}#compose12 summary{cursor:pointer;padding:10px 0}#compose12 pre{max-height:240px;overflow:auto;font-size:12px}#compose12 output{color:#ffc45c;display:block;margin:12px 0}
+</style>
+<dialog id="compose12">
+<section><h2>Syrup Composer</h2><button onclick="$('compose12').close()">Close</button></section>
+<p>Each step starts its actions together. The next step waits for every action to finish. Times are in seconds. Zero turns an action off.</p>
+<section><select id="pick12" aria-label="Route to add"></select><button id="drive12">+ Drive</button><button id="idle12">+ Stationary step</button></section>
+<small>Routes are snapshots. Re-add a route after editing it. Join routes at the same position and heading. Use the timing controls here instead of named waypoint events.</small>
+<div id="steps12"></div>
+<details><summary>Hardware · motor names and signed power</summary><div id="hw12"></div><p>Shoot spins the flywheel, then starts the feeder after the delay. Verify spin-up time and directions on your robot. This uses timed DC motors without velocity feedback.</p></details>
+<output id="issue12"></output>
+<section><button class="gold" id="get12">Download ComposedAuto.java</button><button id="preview12">Preview Java</button></section>
+<p>Save into TeamCode/src/main/java/org/firstinspires/ftc/teamcode/syrup in Syrup Quickstart. Review the disabled OpMode and RobotConfig before testing. Runtime limit 29.5 s. Draft saved in this browser.</p>
+<pre id="code12"></pre></dialog>
+<script>
 
 const $=id=>document.getElementById(id), field=$('field');
 let noticeTimer;
@@ -118,7 +133,7 @@ function view10(z){
 }
 $('in10').onclick=()=>view10(zoom*1.3);$('out10').onclick=()=>view10(zoom/1.3);$('fit10').onclick=()=>view10(1);
 document.addEventListener('keydown',e=>{
- if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if($('compose12').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(e.shiftKey)$('redo').onclick();else undo()}
  if(e.key==='Escape'){$('rulerLine').setAttribute('points','');gesture=null}
 });
@@ -316,7 +331,7 @@ $('add11').onclick=()=>append(...location11);
 document.addEventListener('click',()=>$('menu11').hidden=true);
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')$('menu11').hidden=true;
- if(e.repeat||e.target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if($('compose12').open||e.repeat||e.target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  let k=e.key.toLowerCase();
  if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&((k==='c'&&!String(window.getSelection()))||(k==='v'&&clip11))){e.preventDefault();$(k==='c'?'copy11':'paste11').onclick()}
  if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
@@ -624,5 +639,74 @@ function nextLesson(){
 $('advance').onclick=nextLesson;$('tour10').onclick=()=>{document.querySelector('.menu').open=false;nextLesson()};
 $('cancel10').onclick=()=>{task10=-1;$('lesson').hidden=true};
 if(location.hash==='#tutorial')nextLesson();
+let routine12=[],hardware12=[['intake',.35],['shooter',.5],['feeder',.3]];
+function check12(x,msg){if(!x)throw Error(msg)}
+function compile12(steps,hw){
+ let prior=null,plans=[],times=[],used=[false,false,false],minimum=0;
+ check12(steps.length<=30,'Limit the routine to 30 steps.');
+ for(let [i,{r,t}] of steps.entries()){
+  let tag='Step '+(i+1)+' · ';
+  check12(t.length===4&&t.every(v=>Number.isFinite(v)&&v>=0&&v<=29.5),tag+'Use 0–29.5 seconds.');
+  check12(r||Math.max(...t.slice(0,3))>0,tag+'Add a wait or a mechanism.');
+  if(t[1])used[0]=true;
+  if(t[2]){used[1]=used[2]=true;check12(t[3]>0&&t[3]<t[2],tag+'Set a positive feeder delay shorter than the shot.')}
+  let floor=Math.max(...t.slice(0,3));
+  if(r){
+   check12(projectOK([r])&&r.marks.every(m=>!m[0]),tag+'Clear named markers in the editor and add the route again.');
+   let p=r.points,a=p[0],distance=0,h=a[2];
+   if(prior)check12(Math.hypot(prior[0]-a[0],prior[1]-a[1])<.01&&Math.abs(turn12(prior[2]-h))<.1,tag+'Start pose does not match the preceding finish.');
+   for(let j=1;j<p.length;j++){
+    let [x,y,yaw,c,d,e,f]=p[j],[u,v]=p[j-1];
+    distance+=Math.hypot(x-u,y-v);
+    h=angle10(r.info?.pins[j]||{mode:'linear'},u,v,x,y,c,d,h,yaw,1,e,f)
+   }
+   prior=[...p.at(-1).slice(0,2),h];plans.push(java(r).slice(0,-1));
+   floor=Math.max(floor,distance/r.settings[0]+r.marks.reduce((s,m)=>s+m[1],0))
+  }else plans.push('null');
+  minimum+=floor;times.push('{'+t.join(', ')+'}')
+ }
+ check12(prior,'Add at least one drive route.');
+ check12(minimum<29.5,'Even the minimum duration exceeds the runtime limit.');
+ let unique=new Set(),names=used.map((use,i)=>{
+  if(!use)return '""';
+  let [name,p]=hw[i];check12(typeof name==='string'&&/^[a-zA-Z0-9 _.-]{1,48}$/.test(name)&&name.trim()&&!unique.has(name)&&Number.isFinite(p)&&Math.abs(p)<=1&&p!==0,'Check mechanism names and power. Use distinct motors and nonzero power within ±1.');
+  unique.add(name);return JSON.stringify(name)
+ });
+ return "package org.firstinspires.ftc.teamcode.syrup;\n\nimport com.qualcomm.robotcore.eventloop.opmode.*;\nimport com.qualcomm.robotcore.hardware.DcMotor;\nimport syrup.*;\n\n@Disabled // Review field clearance, motor directions, power and timing before removing.\n@Autonomous(name=\"Syrup \u2022 Composed\",group=\"Syrup\")\npublic final class ComposedAuto extends LinearOpMode {\n    private final DcMotor[] motors=new DcMotor[3]; // Intake, flywheel, feeder\n    private Follower.Drive drive;\n    private Ftc.Pinpoint pose;\n    private final String[] names={NAMES12};\n    private final double[] powers={POWERS12};\n    private Follower follower(Plan p){\n        Follower f=new Follower(p,pose,drive,e->{throw new IllegalArgumentException(e);},.25,MotionLimits.DRIVE_SCALE);\n        if(MotionLimits.USE_PID)f.gains(MotionLimits.KP,MotionLimits.KI,MotionLimits.KD);\n        if(MotionLimits.USE_VOLTAGE)f.voltage(hardwareMap.voltageSensor.iterator().next(),MotionLimits.REF_VOLTS);\n        PilotGains.apply(f);\n        return f;\n    }\n    private void stopAll(){\n        drive.set(0,0,0);\n        for(DcMotor m:motors)if(m!=null)m.setPower(0);\n    }\n    @Override public void runOpMode() throws InterruptedException {\n        Plan[] paths={PLANS12};\n        double[][] times={TIMES12}; // Wait, intake, shooter duration, feeder delay\n        DcMotor[] wheels=RobotConfig.motors(hardwareMap);\n        drive=Ftc.mecanum(wheels[0],wheels[1],wheels[2],wheels[3]);\n        try{\n            stopAll();\n            for(int i=0;i<3;i++)if(!names[i].isEmpty()){\n                DcMotor m=hardwareMap.get(DcMotor.class,names[i]);\n                for(DcMotor w:wheels)if(w==m)throw new IllegalArgumentException(\"Drive motor reused\");\n                for(DcMotor other:motors)if(other==m)throw new IllegalArgumentException(\"Duplicate motor\");\n                motors[i]=m;m.setPower(0);m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);\n            }\n            pose=new Ftc.Pinpoint(RobotConfig.board(hardwareMap));\n            Follower[] followers=new Follower[paths.length];\n            double predicted=0;\n            Route.Pose start=null;\n            for(int i=0;i<paths.length;i++){\n                if(paths[i]!=null){\n                    if(start==null)start=paths[i].start;\n                    followers[i]=follower(paths[i]);\n                }\n                double[] t=times[i];\n                predicted+=Math.max(Math.max(t[0],t[1]),Math.max(t[2],followers[i]==null?0:followers[i].predictedSeconds()));\n            }\n            telemetry.addData(\"Start in, deg\",\"%.1f %.1f %.1f\",start.x,start.y,start.heading);\n            telemetry.addData(\"Estimated seconds\",predicted);telemetry.update();\n            waitForStart();if(!opModeIsActive())return;\n            pose.seed(start);\n            RunLog.begin(predicted);\n            long launch=System.nanoTime();\n            for(int i=0;i<paths.length&&opModeIsActive();i++){\n                Follower f=followers[i];double[] t=times[i];\n                Route.Pose actual=pose.update();\n                if(f!=null&&(Math.hypot(actual.x-paths[i].start.x,actual.y-paths[i].start.y)>2||\n                    Math.abs(Math.IEEEremainder(actual.heading-paths[i].start.heading,360))>10))\n                    throw new IllegalStateException(\"Route start mismatch\");\n                long begin=System.nanoTime(),last=begin;\n                while(opModeIsActive()){\n                    long now=System.nanoTime();\n                    double dt=(now-last)*1e-9,s=(now-begin)*1e-9;\n                    if(dt<.005){idle();continue;}\n                    if(dt>.12||now-launch>=29500000000L)throw new IllegalStateException(\"Routine timeout\");\n                    last=now;\n                    if(f!=null&&f.state()==Follower.State.RUNNING){\n                        f.tick(dt);RunLog.record(f);\n                        if(f.state()!=Follower.State.RUNNING&&f.state()!=Follower.State.DONE)\n                            throw new IllegalStateException(f.fault);\n                    }else pose.update();\n                    if(!opModeIsActive())return;\n                    if(motors[0]!=null)motors[0].setPower(s<t[1]?powers[0]:0);\n                    if(motors[1]!=null)motors[1].setPower(s<t[2]?powers[1]:0);\n                    if(motors[2]!=null)motors[2].setPower(s>=t[3]&&s<t[2]?powers[2]:0);\n                    if((f==null||f.state()==Follower.State.DONE)&&s>=Math.max(t[0],Math.max(t[1],t[2])))break;\n                    telemetry.addData(\"Step\",i+1);telemetry.update();idle();\n                }\n                stopAll();\n            }\n        }finally{stopAll();RunLog.end();}\n    }\n}\n".replace('NAMES12',names.join(', ')).replace('POWERS12',used.map((x,i)=>x?hw[i][1]:0).join(', ')).replace('PLANS12',plans.join(',\n            ')).replace('TIMES12',times.join(', '))
+}
+function turn12(a){return ((a%360)+540)%360-180}
+function verify12(){
+ $('code12').textContent='';
+ try{localStorage.setItem('composer12',JSON.stringify([routine12,hardware12]))}catch{}
+ try{let result=compile12(routine12,hardware12);$('issue12').textContent=routine12.length+' steps · Check simulated drive times and clearance before running.';$('get12').disabled=false;return result}
+ catch(e){$('issue12').textContent=e.message;$('get12').disabled=true}
+}
+function render12(){
+ let box=$('steps12');box.replaceChildren();
+ routine12.forEach(({r,t},i)=>{
+  let el=document.createElement('article');
+  el.innerHTML='<section><strong></strong><button aria-label="Earlier">↑</button><button aria-label="Later">↓</button><button>Remove</button></section><section>'+['Wait minimum','Intake','Shoot total','Feed delay'].map(v=>'<label>'+v+'<input type="number" min="0" max="29.5" step=".05"></label>').join('')+'</section>';
+  el.querySelector('strong').textContent=(i+1)+'  ·  '+(r?'Drive   '+r.info.name+'  /  '+r.points.length+' points':'Stationary');
+  el.querySelectorAll('input').forEach((w,j)=>{w.value=t[j];w.oninput=()=>{t[j]=w.valueAsNumber;verify12()}});
+  el.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{let j=i+(k?1:-1);if(k===2)routine12.splice(i,1);else if(routine12[j])routine12.splice(j,0,...routine12.splice(i,1));render12()});
+  box.append(el)
+ });verify12()
+}
+$('composer12').onclick=()=>{
+ commit();
+ try{let draft=JSON.parse(localStorage.getItem('composer12'));if(draft&&Array.isArray(draft[0])&&draft[0].every(s=>Array.isArray(s.t)&&(!s.r||s.r.info&&projectOK([s.r])))&&draft[1].length===3)[routine12,hardware12]=draft}catch{}
+ $('pick12').replaceChildren(...routes.map((r,i)=>new Option(defaults(r,i).name,i,false,i===active)));
+ $('hw12').replaceChildren();
+ hardware12.forEach((pair,i)=>{
+ let el=document.createElement('section');el.innerHTML='<label>'+['Intake','Shooter','Feeder'][i]+'<input style="width:175px"></label><label>Power<input type="number" step=".05"></label>';
+ el.querySelectorAll('input').forEach((w,j)=>{w.value=pair[j];w.oninput=()=>{pair[j]=j?w.valueAsNumber:w.value;verify12()}});$('hw12').append(el)
+ });render12();$('compose12').showModal()
+};
+$('drive12').onclick=()=>{routine12.push({r:JSON.parse(JSON.stringify(routes[+$('pick12').value])),t:[0,0,0,0]});render12()};
+$('idle12').onclick=()=>{routine12.push({r:null,t:[1,0,0,0]});render12()};
+$('get12').onclick=()=>{let s=verify12();if(s)download('ComposedAuto.java',s)};
+$('preview12').onclick=()=>{$('code12').textContent=verify12()||''};
+
+if(location.hash==='#compose')$('composer12').onclick();
 </script>
 </html>

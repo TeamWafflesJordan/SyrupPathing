@@ -16,3 +16,4 @@ jobs:
           unzip -p robot.aar classes.jar > robot.jar
           ROBOTCORE_JAR="$PWD/robot.jar" bash tests/check.sh
           node tests/editor.js
+          node tests/tools12.js
