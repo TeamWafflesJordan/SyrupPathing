@@ -40,3 +40,97 @@ nav{padding:10px 6px;gap:10px}#seek{flex:1;padding:0;cursor:pointer}#time,#lengt
 @container (width < 390px){.zoom button[title]{padding:4px 3px}.tools{gap:0}.tools #freehand span{display:none}.tools button[title]{padding:4px}.zoom{right:1px}.tools{left:1px}}
 @media(max-width:370px){header .brand{font-size:0;gap:0}header #redo{padding:5px}}
 #lesson{position:absolute;bottom:68px;left:50%;transform:translateX(-50%);width:min(420px,95%);background:#191923ed;border:1px solid #735938;padding:10px;border-radius:12px}#lesson small{color:white}#lesson #advance{color:var(--gold);margin-left:auto}
+
+/* Workspace navigation */
+header{gap:10px}
+header .brand{white-space:nowrap}
+header .brand img{flex:none}
+#saved{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+header .menu>div{max-height:75dvh;overflow:auto;z-index:14}
+header .menu a:hover,header .menu button:hover{background:#30303c}
+#composer12{border:1px solid #574626;background:#2b251d}
+#composer12:hover{background:#48371f}
+#compose12 article{display:block;overflow:visible}
+#compose12 article section+section{margin-top:10px}
+#compose12 label{flex:1 1 100px}
+#compose12 input{width:100%}
+#compose12 article input{min-height:40px}
+#compose12 p{margin:12px 0}
+#compose12 button{min-height:36px}
+#compose12 details{border-block:1px solid var(--edge);margin:12px 0}
+#compose12 output{white-space:normal}
+#compose12 strong{overflow-wrap:anywhere}
+#compose12 pre{white-space:pre}
+#compose12 .gold:hover{background:#ffcf7a}
+#compose12::backdrop{backdrop-filter:blur(4px)}
+.nohandles #dots [data-k="5"]{display:none}
+.panel13,.short13{display:none}
+:focus-visible{outline:2px solid #80e0cd;outline-offset:2px}
+#dots circle{touch-action:none}
+#tabs button,#inputs input,#routeName{font-size:14px}
+#tabs button small{font-size:12px}
+#status:empty{display:none}
+#status:not(:empty),#warning:not(:empty){max-width:90%;pointer-events:none}
+#status:not(:empty){bottom:60px}
+#warning:not(:empty):has(+ #status:not(:empty)){bottom:104px}
+@media(max-width:1060px){#saved{display:none}}
+@media(max-width:920px){
+ body:not(.focus) main{display:flex;flex-direction:column;gap:8px;padding:8px;min-height:0}
+ body:not(.focus) main>article{order:0;flex:none;height:min(63dvh, calc(100vw + 108px));min-height:280px}
+ body:not(.focus) main>aside{order:2;width:100%}
+ body:not(.focus) main[data-pane="point"]>.left,body:not(.focus) main[data-pane="routes"]>.right{display:none}
+ body:not(.focus) .panel13{order:1;display:flex;position:sticky;top:0;z-index:5;padding:4px;background:#1b1b23;border:1px solid var(--edge);border-radius:12px;gap:4px}
+ .panel13 button{flex:1;min-height:38px;padding:6px;background:transparent;color:#c2c2ca}
+ .panel13 button[aria-pressed=true]{background:#3b3022;color:var(--gold)}
+ .panel13 button:last-child{flex:none;width:44px}
+ #inputs{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+ header{padding:0 10px;gap:6px}
+ header .brand span{display:none}
+ header .menu summary{padding:8px}
+ header button{min-height:36px}
+ header .menu>div{position:fixed;top:54px;left:10px;min-width:210px}
+ .focus main{display:block}
+ .focus main>article{height:calc(100dvh - 76px)}
+ #tabs button{min-height:48px}
+ input:not([type=checkbox]):not([type=range]),select,textarea{font-size:16px}
+}
+@media(max-width:680px){
+ header{gap:3px;padding:0 6px}
+ header .brand{font-size:0;gap:0}
+ header .menu summary{font-size:13px;gap:5px;padding:7px 5px}
+ header button,#composer12{padding:6px;font-size:12px}
+ header #redo{font-size:16px}
+ header #exportJava{padding:8px}
+ header #exportJava svg,.long13{display:none}
+ .short13{display:inline}
+ .panel13 button{font-size:13px}
+ #compose12{padding:14px}
+ #compose12 section{gap:6px}
+ #compose12 label{flex:1 1 40%}
+}
+@media(max-width:480px){
+ header .menu summary:after{display:none}
+ header #undo,header #redo{display:none}
+ .panel13 .history13{display:flex;flex:none;width:36px;font-size:19px}
+ header .push{margin-left:auto}
+ .stage .zoom{gap:0}
+ .stage .zoom button{min-width:24px}
+ #inputs{grid-template-columns:1fr 1fr}
+}
+@media(min-width:481px){.panel13 .history13{display:none}}
+@media(max-width:375px){
+ header .brand img{width:19px;height:19px}
+ header #focusMode{padding:4px}
+ header #exportJava{padding:6px}
+ header .menu summary{padding:6px 3px}
+ .panel13 button{font-size:12px}
+}
+#compose12 article{height:auto;min-height:0;grid-row:auto}
+#compose12 p,#compose12 strong{overflow-wrap:anywhere}
+#compose12 pre{font:12px/1.55 ui-monospace,monospace;color:#95e0d4;background:#101017;border-radius:9px}
+#compose12 pre:not(:empty){padding:12px}
+#compose12 .manage13{margin:12px 0;gap:6px}
+#compose12 .manage13 button{font-size:13px}
+#compose12 #notice13{color:#92ddcc}
+#compose12 #notice13:empty{display:none}
+@media(max-width:480px){#compose12 article section strong{flex-basis:100%}#compose12 article section button{flex:1}}

@@ -2,7 +2,41 @@
 <style>
 *{box-sizing:border-box}body{background:#0c0d18;color:#f5f4fe;font:16px/1.55 system-ui;margin:0 auto;padding:4vw;max-width:1100px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a,b,h1{color:#ffc058}h1,h2,p{margin:0 0 12px}h2{font-size:19px}header{margin-bottom:22px}small,section,p{color:#bdbed6}section,article{border:1px solid #303048;background:#161726;border-radius:18px;padding:20px;margin-bottom:16px}section{flex:1;min-width:132px;padding:15px}strong{display:block;color:white;font-size:23px}pre{font:14px/1.8 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#9fe8d6}button,select{color:white;background:#292a41;border:1px solid #484965;border-radius:10px;padding:10px 14px;font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}#save{background:#ffc058;color:#211507;font-weight:bold}canvas{width:100%;display:block;margin:14px 0}label{display:inline-grid;width:30%;gap:6px}input{width:100%;padding:10px;border:1px solid #494a63;border-radius:8px;background:#0d0e19;color:white;font:inherit}#state{color:#8af3dc}span{color:#8af3dc}
 </style>
-<header><div><small>SYRUP PATHING &nbsp; / &nbsp; 0.12 BETA</small><h1>Syrup Live</h1><a href="pilot.html">Pilot calibration ↗</a></div><div id="state">Connecting…</div></header>
+<style>.suite13{position:relative;display:inline-block;flex:none;border:0;margin:0;padding:0;background:none;font:500 14px/1.4 system-ui;letter-spacing:0;color:#f3f3f8;text-align:left}
+.suite13 summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;background:#24242c;border:1px solid #393941;color:#eeeef4;border-radius:9px;cursor:pointer;font:inherit;padding:8px 12px;white-space:nowrap}
+.suite13 summary::-webkit-details-marker{display:none}
+.suite13 summary:after{content:'⌄';color:#c8c8d3;font-size:15px;line-height:1;transform:translateY(-2px)}
+.suite13[open] summary,.suite13 summary:hover{background:#34323a;color:#ffca70}
+.suite13 .jump13{position:absolute;z-index:90;top:calc(100% + 9px);left:0;background:#1c1c24;padding:7px;width:270px;max-width:94vw;box-sizing:border-box;max-height:70dvh;overflow:auto;border:1px solid #40404b;border-radius:14px;box-shadow:0 16px 48px #0008;display:grid;gap:2px}
+.suite13 .jump13 a{display:block;white-space:normal;border-radius:8px;padding:8px 12px;font:600 14px/1.4 system-ui;color:#f4f3f8;text-decoration:none}
+.suite13 .jump13 small{display:block;color:#b9b9c9;font:400 12px/1.5 system-ui;letter-spacing:0;text-transform:none}
+.suite13 .jump13 a:hover,.suite13 .jump13 a:focus-visible{background:#32323b}
+.suite13 .jump13 a[aria-current]{background:#392f21;color:#ffc35b}
+.suite13 .jump13 a:nth-child(6){border-top:1px solid #393941}
+.sub13{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #373746}
+.sub13>a{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:650;color:white;text-decoration:none}
+.sub13 .suite13{margin-left:auto}
+.sub13 .suite13 .jump13{right:0;left:auto}
+.bar{position:relative;z-index:20;overflow:visible}
+.bar .links{gap:clamp(12px,1.5vw,25px)}
+.bar .brand{white-space:nowrap}
+.bar .links button{flex:none}
+.bar .links a{padding-block:6px}
+@media(max-width:1100px){.bar>.release{display:none}.bar{flex-wrap:wrap}.bar .links{margin-left:auto}}
+@media(max-width:960px){
+ .bar .suite13{margin-left:auto}
+ .bar .suite13 .jump13{left:auto;right:0}
+ .bar .links{order:3;display:flex;flex-wrap:wrap;width:100%;overflow:visible;justify-content:space-between;gap:6px 14px;font-size:14px;padding:0}
+ .bar .links a[href*="github"],.bar .links a[href*="tutorial"],.bar .links a[href*="tuning"]{display:none}
+}
+@media(max-width:680px){header .suite13 .jump13{position:fixed;top:56px;left:8px}header .suite13 summary{padding:6px;font-size:12px;gap:4px}.bar .links a[href*="docs"]{display:none}.bar{padding:14px 4vw;gap:9px}.bar .links{gap:6px}.bar .links a{font-size:13px}}
+@media(max-width:480px){header .suite13 summary:after{display:none}}
+.suite13 summary:after,.suite13[open]>summary:after{margin:0;border:none;width:auto;height:auto;transform:translateY(-2px)}
+.suite13[open]>summary:after{transform:rotate(180deg) translateY(-2px)}
+.sheet .doc,.sheet .toc,.doc p,.doc li,.doc code{min-width:0;overflow-wrap:anywhere}
+.doc pre{overflow:auto;max-width:100%;white-space:pre;overflow-wrap:normal}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr);gap:0}.sheet .doc,.sheet .toc{width:100%;max-width:100%;box-sizing:border-box}.sheet .toc{position:static;padding:22px 0 0;max-height:32dvh}.doc ol,.doc ul{padding-left:1.3em}.doc h1{font-size:clamp(32px,7vw,46px)}}
+</style><div class="sub13"><a href="https://syruppathing.com/index.html?v=121"><img src="/drop-64.png" width="28" height="28" alt="">Syrup Pathing</a><details class="suite13"><summary>Tools</summary><div class="jump13"><a href="https://syruppathing.com/setup.html?v=121">Setup<small>Install the Android Studio project</small></a><a href="pilot.html?v=121">Pilot<small>Configure and verify your robot</small></a><a href="editor.html?v=121">Visualizer<small>Draw and simulate routes</small></a><a href="editor.html?v=121#compose">Composer<small>Sequence drives and mechanisms</small></a><a href="live.html?v=121#replay" aria-current="page">Replay<small>Review recorded driving errors</small></a><a href="https://syruppathing.com/docs.html?v=121">Java guide<small>Use the library in TeamCode</small></a><a href="https://syruppathing.com/tuning.html?v=121">Tuning<small>Run the calibration tests</small></a><a href="https://syruppathing.com/downloads.html?v=121">Downloads<small>Choose an installation method</small></a><a href="editor.html?v=121#tutorial">Tutorial<small>Learn the field controls</small></a><a href="https://syruppathing.com/index.html?v=121">Home<small>Syrup Pathing</small></a></div></details></div><header><div><small>SYRUP PATHING &nbsp; / &nbsp; 0.12 BETA</small><h1>Syrup Live</h1><a href="#replay">Jump to Replay ↓</a> &nbsp; <a href="pilot.html?v=121">Pilot calibration ↗</a></div><div id="state">Connecting…</div></header>
 <article><div class="row"><h2 id="label">Waiting for a trial</h2><select id="history" aria-label="Displayed trial"><option value="">Latest trial</option></select></div>
 <div class="row"><section>Position<strong id="pos">—</strong></section><section>Velocity<strong id="vel">—</strong></section><section>Axis power¹<strong id="power">—</strong></section><section>Target error<strong id="err">—</strong></section></div>
 <span>● Measured</span> &nbsp; <b id="goal">● Target</b><canvas id="chart" width="960" height="300"></canvas>
@@ -11,7 +45,7 @@
 <article><h2>Review gains</h2><p>Send trial gains to the Driver Station for review, or save them in the Java file. PID and voltage correction start disabled.</p>
 <form id="gains"><div class="row"><label>KP<input required type="number" min=".000001" max=".2" step="any" id="kp"></label><label>KI<input required type="number" min="0" max=".05" step="any" id="ki"></label><label>KD<input required type="number" min="0" max=".02" step="any" id="kd"></label></div><br>
 <nav><button type="button" id="reset">Use suggestion</button><button id="save" disabled>Download MotionLimits.java</button></nav></form><br><button id="queue">Propose trial gains</button> <small id="review">Requires driver approval. Custom trials never change autonomous defaults.</small></article>
-<article id="replay"><div class="row"><h2>Syrup Replay</h2><span id="runstate">Waiting for autonomous</span></div>
+<article id="replay" style="scroll-margin-top:12px"><p style="color:#bfc1ce">Open a saved SyrupRun.json below. The example uses simulated data. <a href="https://syruppathing.com/docs.html?v=121">Recording guide ↗</a></p><div class="row"><h2>Syrup Replay</h2><span id="runstate">Waiting for autonomous</span></div>
 <div class="row"><div style="flex:2;min-width:230px"><canvas style="max-width:480px;margin:auto" id="map" width="600" height="600"></canvas></div><section style="flex:1"><span>● Measured</span> · <b>● Target</b><p id="stats">Run a BaseAuto route or import a recording.</p><small id="advice"></small></section></div>
 <input type="range" id="playhead" aria-label="Playback time" min="0" max="0" value="0"><nav><button id="play">Replay</button><button id="follow">Latest</button><button id="record" disabled>Save run</button><label style="width:auto">Open JSON<input id="openrun" type="file" accept=".json"></label></nav><small id="filemsg">Centered field · inches · counterclockwise degrees</small><h3>Tracking review</h3><p id="rms12"></p><div id="spots12"></div><small>Jump to the five largest error episodes. Suggestions use measured versus target pose, not independent field measurements. Save the run before starting another. Open the saved JSON here to review offline.</small></article>
 <article><h2>Gamepad controls</h2><p>Start from rest in a clear practice area with a spotter. Hold RB with A for forward, X for left, D-pad up for rotation or down for breakaway. Release to stop. Wait for results before repositioning. Release all controls between runs. Y clears robot readings.</p><a href="https://syruppathing.com/tuning.html">Read the tuning guide ↗</a></article>
@@ -156,4 +190,6 @@ $('queue').onclick=async()=>{
  msg.textContent='Check the Driver Station. LB + A accepts and LB + B rejects. Release all buttons before holding RB + Left for a trial.';
  }catch{msg.textContent='Check Syrup Tune is running at 192.168.43.1:8080 and clear any pending proposal.'}
 };
+document.addEventListener('click',e=>{for(let menu of document.querySelectorAll('.suite13[open]'))if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let menu of document.querySelectorAll('.suite13[open]')){menu.open=false;menu.querySelector('summary').focus()}});
 </script></html>

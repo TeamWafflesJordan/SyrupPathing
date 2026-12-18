@@ -1,16 +1,50 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Syrup Pathing · Route editor</title><link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="16x16" href="/drop-16.png"><link rel="icon" type="image/png" sizes="32x32" href="/drop-32.png"><link rel="icon" type="image/png" sizes="64x64" href="/drop-64.png"><link rel="apple-touch-icon" href="/drop-180.png">
-<link rel="stylesheet" href="studio.css"><body>
-<header><a href="https://syruppathing.com/index.html" class="brand"><img src="/drop-64.png" alt="" width="28" height="28">Syrup <span>Visualizer</span></a>
-<details class="menu"><summary>File</summary><div><button id="tour10">Guided tutorial</button><a href="https://github.com/TeamWafflesJordan/SyrupPathing/issues">Feedback ↗</a><button id="load">Open JSON</button><button id="share10">Copy project link</button><button id="save">Save JSON</button><a href="https://syruppathing.com/index.html">Home</a><a href="https://syruppathing.com/docs.html">Java guide</a><a href="https://syruppathing.com/tuning.html">Tuning</a><a href="https://syruppathing.com/downloads.html">Downloads</a></div></details>
-<button id="composer12" style="color:#ffc45c">Composer</button><small id="saved"></small><div class="push"></div><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v1"/></svg></button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="focusMode" title="Toggle full field" aria-label="Toggle full field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="gold" id="exportJava"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Export Java</button></header>
-<main><aside class="left"><div class="pad"><section><h2>Routes</h2><div class="push"></div><button id="newAuto" title="New route" aria-label="New route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></section>
+<link rel="stylesheet" href="studio.css?v=121"><body><style>.suite13{position:relative;display:inline-block;flex:none;border:0;margin:0;padding:0;background:none;font:500 14px/1.4 system-ui;letter-spacing:0;color:#f3f3f8;text-align:left}
+.suite13 summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;background:#24242c;border:1px solid #393941;color:#eeeef4;border-radius:9px;cursor:pointer;font:inherit;padding:8px 12px;white-space:nowrap}
+.suite13 summary::-webkit-details-marker{display:none}
+.suite13 summary:after{content:'⌄';color:#c8c8d3;font-size:15px;line-height:1;transform:translateY(-2px)}
+.suite13[open] summary,.suite13 summary:hover{background:#34323a;color:#ffca70}
+.suite13 .jump13{position:absolute;z-index:90;top:calc(100% + 9px);left:0;background:#1c1c24;padding:7px;width:270px;max-width:94vw;box-sizing:border-box;max-height:70dvh;overflow:auto;border:1px solid #40404b;border-radius:14px;box-shadow:0 16px 48px #0008;display:grid;gap:2px}
+.suite13 .jump13 a{display:block;white-space:normal;border-radius:8px;padding:8px 12px;font:600 14px/1.4 system-ui;color:#f4f3f8;text-decoration:none}
+.suite13 .jump13 small{display:block;color:#b9b9c9;font:400 12px/1.5 system-ui;letter-spacing:0;text-transform:none}
+.suite13 .jump13 a:hover,.suite13 .jump13 a:focus-visible{background:#32323b}
+.suite13 .jump13 a[aria-current]{background:#392f21;color:#ffc35b}
+.suite13 .jump13 a:nth-child(6){border-top:1px solid #393941}
+.sub13{display:flex;gap:14px;align-items:center;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #373746}
+.sub13>a{display:flex;gap:8px;align-items:center;font-size:16px;font-weight:650;color:white;text-decoration:none}
+.sub13 .suite13{margin-left:auto}
+.sub13 .suite13 .jump13{right:0;left:auto}
+.bar{position:relative;z-index:20;overflow:visible}
+.bar .links{gap:clamp(12px,1.5vw,25px)}
+.bar .brand{white-space:nowrap}
+.bar .links button{flex:none}
+.bar .links a{padding-block:6px}
+@media(max-width:1100px){.bar>.release{display:none}.bar{flex-wrap:wrap}.bar .links{margin-left:auto}}
+@media(max-width:960px){
+ .bar .suite13{margin-left:auto}
+ .bar .suite13 .jump13{left:auto;right:0}
+ .bar .links{order:3;display:flex;flex-wrap:wrap;width:100%;overflow:visible;justify-content:space-between;gap:6px 14px;font-size:14px;padding:0}
+ .bar .links a[href*="github"],.bar .links a[href*="tutorial"],.bar .links a[href*="tuning"]{display:none}
+}
+@media(max-width:680px){header .suite13 .jump13{position:fixed;top:56px;left:8px}header .suite13 summary{padding:6px;font-size:12px;gap:4px}.bar .links a[href*="docs"]{display:none}.bar{padding:14px 4vw;gap:9px}.bar .links{gap:6px}.bar .links a{font-size:13px}}
+@media(max-width:480px){header .suite13 summary:after{display:none}}
+.suite13 summary:after,.suite13[open]>summary:after{margin:0;border:none;width:auto;height:auto;transform:translateY(-2px)}
+.suite13[open]>summary:after{transform:rotate(180deg) translateY(-2px)}
+.sheet .doc,.sheet .toc,.doc p,.doc li,.doc code{min-width:0;overflow-wrap:anywhere}
+.doc pre{overflow:auto;max-width:100%;white-space:pre;overflow-wrap:normal}
+@media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr);gap:0}.sheet .doc,.sheet .toc{width:100%;max-width:100%;box-sizing:border-box}.sheet .toc{position:static;padding:22px 0 0;max-height:32dvh}.doc ol,.doc ul{padding-left:1.3em}.doc h1{font-size:clamp(32px,7vw,46px)}}
+</style>
+<header><a href="https://syruppathing.com/index.html?v=121" class="brand"><img src="/drop-64.png" alt="" width="28" height="28">Syrup <span>Visualizer</span></a>
+<details class="suite13"><summary>Tools</summary><div class="jump13"><a href="https://syruppathing.com/setup.html?v=121">Setup<small>Install the Android Studio project</small></a><a href="pilot.html?v=121">Pilot<small>Configure and verify your robot</small></a><a href="editor.html?v=121" aria-current="page">Visualizer<small>Draw and simulate routes</small></a><a href="editor.html?v=121#compose">Composer<small>Sequence drives and mechanisms</small></a><a href="live.html?v=121#replay">Replay<small>Review recorded driving errors</small></a><a href="https://syruppathing.com/docs.html?v=121">Java guide<small>Use the library in TeamCode</small></a><a href="https://syruppathing.com/tuning.html?v=121">Tuning<small>Run the calibration tests</small></a><a href="https://syruppathing.com/downloads.html?v=121">Downloads<small>Choose an installation method</small></a><a href="editor.html?v=121#tutorial">Tutorial<small>Learn the field controls</small></a><a href="https://syruppathing.com/index.html?v=121">Home<small>Syrup Pathing</small></a></div></details><details class="menu"><summary>File</summary><div><button id="tour10">Guided tutorial</button><a href="https://github.com/TeamWafflesJordan/SyrupPathing/issues">Feedback ↗</a><button id="load">Open JSON</button><button id="share10">Copy project link</button><button id="save">Save JSON</button><a href="https://syruppathing.com/index.html?v=121">Home</a><a href="https://syruppathing.com/docs.html?v=121">Java guide</a><a href="https://syruppathing.com/tuning.html?v=121">Tuning</a><a href="https://syruppathing.com/downloads.html?v=121">Downloads</a></div></details>
+<button id="composer12" style="color:#ffc45c">Composer</button><small id="saved"></small><div class="push"></div><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v1"/></svg></button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="focusMode" title="Toggle full field" aria-label="Toggle full field"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><button class="gold" id="exportJava"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="long13">Export Java</span><span class="short13">Export</span></button></header>
+<main data-pane="point"><div class="panel13"><button id="routes13" aria-pressed="false">Routes</button><button id="point13" aria-pressed="true">Waypoint</button><button id="undo13" class="history13" aria-label="Undo edit">↶</button><button id="redo13" class="history13" aria-label="Redo edit">↷</button><button id="top13" aria-label="Back to field" title="Back to field">↑</button></div><aside class="left"><div class="pad"><section><h2>Routes</h2><div class="push"></div><button id="newAuto" title="New route" aria-label="New route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></section>
 <section><select aria-label="Route" id="route"></select><button id="duplicate" title="Duplicate route" aria-label="Duplicate route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v12H9zM15 6V3H4v12h2"/></svg></button><button id="deleteAuto" title="Delete route" aria-label="Delete route"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></section></div>
 <div class="pad"><section><input id="routeName" maxlength="36" aria-label="Route name"><input type="color" id="color" aria-label="Path color"></section><label><input type="checkbox" id="overlay10" checked> Show other routes</label><select id="examples10" aria-label="Example routes"><option>+ Example route</option><option>Straight 12</option><option>Left strafe</option><option>Turn through a bend</option><option>Intake and park</option></select><details><summary>Routes &amp; import</summary><div class="inner">
 <div id="order11"></div><section><button id="copy11">Copy</button><button id="paste11">Paste</button></section>
 <button id="opt11">Shorten unlocked bends</button>
 <small>Check clearance before and after. Drag to reorder. Route order sets Java auto numbers. ⌘/Ctrl C · V for routes, F to draw, Space to play.</small>
 <details><summary>Import geometry</summary><small>Paste numeric Pedro BezierLine / BezierCurve constructors with 2–4 Points or Poses (corner origin), or a Road Runner Pose2d followed by strafeTo / strafeToLinearHeading calls (center origin). Use radians or Math.toRadians. Remove wrappers and comments. Review headings and add events manually.</small>
-<textarea id="source11" style="width:100%;height:7em" aria-label="Geometry snippet"></textarea><button id="import11">Add as route</button><small id="err11"></small></details></div></details><section><h3>Waypoints</h3><small class="push" id="count"></small></section><div id="tabs"></div><button id="add">＋ Add waypoint</button></div><details><summary>Field settings</summary><div class="inner"><select aria-label="Field layer" id="layer"><option value="clean">BIOBUZZ</option><option value="reference">Original guide</option><option value="grid">Tiles only</option></select><select aria-label="Origin" id="origin"><option value="corner">Corner origin</option><option value="center">Center origin</option></select><button id="map">Field image</button><small id="center"></small><label><input type="checkbox" id="guides" checked> Show bend handles</label><label><input type="checkbox" id="axesBox"> Corner labels</label></div></details><details><summary>Action timeline</summary><div class="inner"><small id="summary"></small><div id="schedule"></div><small id="event"></small></div></details><details><summary>Controls</summary><div class="inner"><p>Drag points to move them. Drag mint handles to shape a bend. Choose Draw (F) to sketch a new route. Start within 4 inches of the last waypoint to extend it. Release to edit. Use the pen to add points and the pointer to select only.</p><p>Java and JSON use centered inches. Heading is counterclockwise from +X.</p><a href="https://syruppathing.com/docs.html">Open guide ↗</a></div></details></aside><article><div class="stage"><div class="tools"><button id="pointer" title="Select only" aria-label="Select only"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 7z"/></svg></button><button id="pen" title="Draw waypoints" aria-label="Draw waypoints"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4"/></svg></button><button id="freehand" aria-label="Freehand" title="Freehand (F)" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16C4 9 14 1 15 5S3 23 11 19Q15 17 17 13Q18 18 22 13"/></svg><span>Draw</span></button><button id="mirror" title="Flip Y" aria-label="Flip Y"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M7 9l5-6 5 6zM7 15l5 6 5-6z"/></svg></button></div><div class="zoom"><button id="in10" title="Zoom in">+</button><button id="fit10" title="Reset zoom">100%</button><button id="out10" title="Zoom out">−</button><button id="pan" title="Pan field">Pan</button><button id="ruler" title="Measure distance and angle">Ruler</button></div><svg id="field" viewBox="-72 -72 144 144" aria-label="BIOBUZZ field, 141.5 inches">
+<textarea id="source11" style="width:100%;height:7em" aria-label="Geometry snippet"></textarea><button id="import11">Add as route</button><small id="err11"></small></details></div></details><section><h3>Waypoints</h3><small class="push" id="count"></small></section><div id="tabs"></div><button id="add">＋ Add waypoint</button></div><details><summary>Field settings</summary><div class="inner"><select aria-label="Field layer" id="layer"><option value="clean">BIOBUZZ</option><option value="reference">Original guide</option><option value="grid">Tiles only</option></select><select aria-label="Origin" id="origin"><option value="corner">Corner origin</option><option value="center">Center origin</option></select><button id="map">Field image</button><small id="center"></small><label><input type="checkbox" id="guides" checked> Show bend handles</label><label><input type="checkbox" id="axesBox"> Corner labels</label></div></details><details><summary>Action timeline</summary><div class="inner"><small id="summary"></small><div id="schedule"></div><small id="event"></small></div></details><details><summary>Controls</summary><div class="inner"><p>Drag points to move them. Drag mint handles to shape a bend. Choose Draw (F) to sketch a new route. Start within 4 inches of the last waypoint to extend it. Release to edit. Use the pen to add points and the pointer to select only.</p><p>Java and JSON use centered inches. Heading is counterclockwise from +X.</p><a href="https://syruppathing.com/docs.html?v=121">Open guide ↗</a></div></details></aside><article><div class="stage"><div class="tools"><button id="pointer" title="Select only" aria-label="Select only"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l16 8-7 2-3 7z"/></svg></button><button id="pen" title="Draw waypoints" aria-label="Draw waypoints"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4"/></svg></button><button id="freehand" aria-label="Freehand" title="Freehand (F)" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16C4 9 14 1 15 5S3 23 11 19Q15 17 17 13Q18 18 22 13"/></svg><span>Draw</span></button><button id="mirror" title="Flip Y" aria-label="Flip Y"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M7 9l5-6 5 6zM7 15l5 6 5-6z"/></svg></button></div><div class="zoom"><button id="in10" title="Zoom in">+</button><button id="fit10" title="Reset zoom">100%</button><button id="out10" title="Zoom out">−</button><button id="pan" title="Pan field">Pan</button><button id="ruler" title="Measure distance and angle">Ruler</button></div><svg id="field" viewBox="-72 -72 144 144" aria-label="BIOBUZZ field, 141.5 inches">
 <defs>
 <pattern id="tiles" width="23.5833333333" height="23.5833333333" patternUnits="userSpaceOnUse"><rect width="23.5833333333" height="23.5833333333" fill="#303033"/><path d="M0 23.583V0H23.583" stroke="#101013" stroke-width=".52" fill="none"/></pattern>
 <g id="flower"><path d="M-2.95 0L-1.5 -2.65H1.5L2.95 0L1.5 2.65H-1.5Z" fill="#ffdc88" stroke="#090a0e" stroke-width=".38"/><circle r="1.65" fill="#151416"/><path d="M-1 0H1M0 -1V1" stroke="#ffc64b" stroke-width=".65"/></g>
@@ -37,7 +71,7 @@
 <div class="pad"><section><h3>Robot pose</h3><small id="instant" class="push"></small></section><div id="readout"></div></div><details><summary>Motion settings</summary><div class="inner"><select id="preset9" aria-label="Route profile"><option>Apply route profile…</option><option>Sprint</option><option>Balanced</option><option>Precision</option><option>Intake</option></select><small>Whole route · check against tuned limits</small><div class="pair"><label>Square preset (in)<select id="size"><option>12</option><option>14</option><option>16</option><option selected>18</option></select></label><label>Speed (in/s)<select id="speed"><option>12</option><option selected>24</option><option>36</option><option>48</option><option>60</option></select></label><label>Accel (in/s²)<select id="acc"><option>12</option><option>24</option><option selected>48</option><option>72</option><option>96</option></select></label><label>Brake (in/s²)<select id="brake"><option>12</option><option>24</option><option selected>48</option><option>72</option><option>96</option></select></label><label>Lateral (in/s²)<select id="lat"><option>12</option><option>24</option><option selected>36</option><option>48</option><option>72</option></select></label></div><div class="pair"><label>Width (in)<input id="wide" type="number" min="4" max="36"></label><label>Length (in)<input id="long" type="number" min="4" max="36"></label></div><small>Estimated timing · No slip or yaw model</small><svg style="display:block;width:94%;height:52px;margin:auto" viewBox="0 0 400 48" preserveAspectRatio="none"><path d="M0 45H400M0 25H400" stroke="#51625c" stroke-width=".6"/><polyline id="curve" stroke="#ffc657" fill="none" stroke-width="1.6"/><path id="cursor" d="M0 0V48" stroke="white"/></svg>
 </div></details><details><summary>Clearance</summary><div class="inner"><small id="check9"></small><input id="coords9" aria-label="Obstacle center and radius" placeholder="X, Y, radius in inches"><section><button id="zone9">Add zone</button><button id="pop9">Remove last</button></section><button id="short9">Shorten selected bend</button><small>Checks rectangular footprint against walls and your circles only. Zones apply to all routes. Review stops after shortening.</small></div></details><details><summary>Java preview</summary><div class="inner"><button id="copy">Copy Java</button><textarea aria-label="Java route" readonly id="code"></textarea></div></details><details id="telemetry"><summary>Live telemetry</summary>
 <p><a class="offline" href="https://syruppathing.com/SyrupPathing-0.5.html" download>Download the offline editor</a> for the local hub connection. Save your JSON first.</p><section><button hidden style="display:none" id="connect">Connect</button><button id="clear">Clear trail</button><small id="signal">Offline · Control Hub 192.168.43.1</small></section><small id="live">Read-only · Join your robot network first</small></details>
-<details id="tuning"><summary>Manual tuning</summary><p><a class="offline" href="https://syruppathing.com/tuning.html">Use the Control Hub tuner</a></p><small>Enter repeated full-speed straight tests, one per line. Each row needs cruise distance (in), cruise time (s), time to reach cruise (s), and braking distance (in). Exclude acceleration and braking from cruise distance.</small>
+<details id="tuning"><summary>Manual tuning</summary><p><a class="offline" href="https://syruppathing.com/tuning.html?v=121">Use the Control Hub tuner</a></p><small>Enter repeated full-speed straight tests, one per line. Each row needs cruise distance (in), cruise time (s), time to reach cruise (s), and braking distance (in). Exclude acceleration and braking from cruise distance.</small>
 <textarea id="runs" aria-label="Measured runs" placeholder="Distance, time, ramp time, brake distance" style="height:75px"></textarea><section><button id="fit">Estimate</button><button id="apply" disabled>Apply to auto</button></section><small id="fitResult">Uses median measurements with a 20% margin. Review before applying.</small></details>
 </aside></main><input hidden type=file id="file" accept=".json"><input hidden type=file id="picture" accept="image/png,image/jpeg,image/webp">
 <div id="menu11" hidden style="position:fixed;z-index:100;background:#171a22;padding:8px;border:1px solid #484850;border-radius:12px"><button id="add11">Extend here</button><button onclick="$('copy11').click()">Copy route</button><button onclick="$('paste11').click()">Paste route</button></div>
@@ -49,12 +83,12 @@
 <section><h2>Syrup Composer</h2><button onclick="$('compose12').close()">Close</button></section>
 <p>Each step starts its actions together. The next step waits for every action to finish. Times are in seconds. Zero turns an action off.</p>
 <section><select id="pick12" aria-label="Route to add"></select><button id="drive12">+ Drive</button><button id="idle12">+ Stationary step</button></section>
-<small>Routes are snapshots. Re-add a route after editing it. Join routes at the same position and heading. Use the timing controls here instead of named waypoint events.</small>
-<div id="steps12"></div>
+<small>Routes are snapshots. Re-add a route after editing it. Join routes at the same position and heading. Clear named waypoint events before adding a route. Set mechanism timing here.</small>
+<section class="manage13"><button id="backup13">Save routine</button><button id="restore13">Open routine</button><input hidden type="file" accept=".json" id="routineFile13"></section><small id="notice13" role="status"></small><div id="steps12"></div>
 <details><summary>Hardware · motor names and signed power</summary><div id="hw12"></div><p>Shoot spins the flywheel, then starts the feeder after the delay. Verify spin-up time and directions on your robot. This uses timed DC motors without velocity feedback.</p></details>
 <output id="issue12"></output>
 <section><button class="gold" id="get12">Download ComposedAuto.java</button><button id="preview12">Preview Java</button></section>
-<p>Save into TeamCode/src/main/java/org/firstinspires/ftc/teamcode/syrup in Syrup Quickstart. Review the disabled OpMode and RobotConfig before testing. Runtime limit 29.5 s. Draft saved in this browser.</p>
+<p>Save into TeamCode/src/main/java/org/firstinspires/ftc/teamcode/syrup in Syrup Quickstart. Review the disabled OpMode and RobotConfig before testing. Runtime limit 29.5 s. Save routine includes drive snapshots, timing and motor settings. Use File → Save JSON separately for editable routes.</p>
 <pre id="code12"></pre></dialog>
 <script>
 
@@ -68,7 +102,7 @@ $('focusMode').onclick=()=>{let on=document.body.classList.toggle('focus');$('fo
 $('guides').onchange=e=>field.classList.toggle('nohandles',!e.target.checked);
 $('axesBox').onchange=e=>field.classList.toggle('labeled',e.target.checked);
 document.addEventListener('click',e=>{if(!e.target.closest('.menu summary'))document.querySelector('.menu').open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('focus');$('focusMode').setAttribute('aria-pressed',false);document.querySelector('.menu').open=false}});
+document.addEventListener('keydown',e=>{if($('compose12').open)return;if(e.key==='Escape'){document.body.classList.remove('focus');$('focusMode').setAttribute('aria-pressed',false);document.querySelector('.menu').open=false}});
 let points=[[54,-41,180],[10,-49,180,35,-49],[-42,-37,135,-23,-49],[-49,4,90,-54,-21]], selected=1, historyList=[], drag=null, running=false, last=0,total=0,samples=[];
 const clip=v=>Math.min(70.75,Math.max(-70.75,Math.round(v*10)/10));
 const actions=['','IntakeOn','IntakeOff','Transfer','Score','Park','Custom1','Custom2'];
@@ -140,7 +174,7 @@ document.addEventListener('keydown',e=>{
 function share10(){
  commit();let tok=btoa(unescape(encodeURIComponent(JSON.stringify({routes,active,zones:zones9})))).replaceAll('+','-').replaceAll('/','_');
  if(tok.length>30000)return $('status').textContent='Project too large for a link. Save JSON instead.';
- let link=location.origin+location.pathname+'#route='+tok;
+ let link=location.origin+location.pathname+location.search+'#route='+tok;
  navigator.clipboard.writeText(link).then(()=>$('status').textContent='Project link copied').catch(()=>prompt('Copy project link',link))
 }
 $('share10').onclick=share10;
@@ -153,7 +187,7 @@ function openShared(){
  if(confirm('Open shared routes? This replaces your local draft. Undo restores it in this tab.')){
  snapshot();routes=data.routes;zones9.splice(0,zones9.length,...data.zones);selectRoute(data.active)
  }
- history.replaceState(null,'',location.pathname);
+ history.replaceState(null,'',location.pathname+location.search);
  }catch{$('status').textContent='Invalid shared link'}
 }
 
@@ -317,7 +351,7 @@ function order11(){
  $('paste11').disabled=!clip11
 }
 function move11(i,j){
- if(!routes[i]||!routes[j]||i===j)return;
+ if(i==null||!routes[i]||!routes[j]||i===j)return;
  commit();snapshot();let r=routes[active];routes.splice(j,0,...routes.splice(i,1));from11=null;selectRoute(routes.indexOf(r))
 }
 function insert11(r){
@@ -400,7 +434,7 @@ function draw(){
 
  $('tabs').innerHTML=points.map(([x,y,h],i)=>'<button class="'+(selected===i?'active':'')+'" onclick="selected='+i+';draw()"><i>'+(i+1)+'</i><span>'+(i===0?'Start':i===points.length-1?'Finish':'Waypoint '+(i+1))+'<small>'+displayCoord(x)+', '+displayCoord(y)+' · '+h+'°'+(stopReason(i)?'':' ↝')+'</small></span></button>').join('');
  $('count').textContent=points.length+' points';
- $('titleBox').textContent='Waypoint '+(selected+1);
+ $('titleBox').textContent=$('point13').textContent='Waypoint '+(selected+1);
  $('straight').disabled=!selected;$('remove').disabled=points.length<=2;$('undo').disabled=!historyList.length;
  $('add').disabled=points.length>=100;
   $('inputs').innerHTML=points[selected].map((v,k)=>'<label>'+['X','Y','Heading °','Bend X','Bend Y','Exit X','Exit Y'][k]+'<input type=number step="any" '+((k===2?pin(selected).yaw||['constant','tangent'].includes(pin(selected).mode):pin(selected).lock)?'disabled':'')+' value="'+(k===2?samples[selected*200][3].toFixed(2):displayCoord(v))+'" onchange="edit('+k+',this.valueAsNumber)"></label>').join('');
@@ -524,7 +558,7 @@ field.onpointerup=e=>{if(gesture){field.onpointermove(e);gesture=null}else end10
 
 $('freehand').onclick=()=>modePen(penMode==='ink'?true:'ink');
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){discardInk();modePen(true)}
+ if($('compose12').open)return;if(e.key==='Escape'){discardInk();modePen(true)}
  if(e.key.toLowerCase()==='f'&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.repeat&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))$('freehand').onclick();
 });
 
@@ -677,8 +711,8 @@ function compile12(steps,hw){
 function turn12(a){return ((a%360)+540)%360-180}
 function verify12(){
  $('code12').textContent='';
- try{localStorage.setItem('composer12',JSON.stringify([routine12,hardware12]))}catch{}
- try{let result=compile12(routine12,hardware12);$('issue12').textContent=routine12.length+' steps · Check simulated drive times and clearance before running.';$('get12').disabled=false;return result}
+ try{localStorage.setItem('composer12',JSON.stringify([routine12,hardware12]))}catch{$('notice13').textContent='Local storage unavailable. Use Save routine to keep your work.'}
+ try{let result=compile12(routine12,hardware12);$('issue12').textContent=routine12.length+(routine12.length===1?' step':' steps')+' · Check simulated drive times and clearance before running.';$('get12').disabled=false;return result}
  catch(e){$('issue12').textContent=e.message;$('get12').disabled=true}
 }
 function render12(){
@@ -694,19 +728,66 @@ function render12(){
 }
 $('composer12').onclick=()=>{
  commit();
- try{let draft=JSON.parse(localStorage.getItem('composer12'));if(draft&&Array.isArray(draft[0])&&draft[0].every(s=>Array.isArray(s.t)&&(!s.r||s.r.info&&projectOK([s.r])))&&draft[1].length===3)[routine12,hardware12]=draft}catch{}
+ try{let draft=JSON.parse(localStorage.getItem('composer12'));if(draft&&validate13({format:'SyrupRoutine1',steps:draft[0],hardware:draft[1]}))[routine12,hardware12]=draft}catch{}
  $('pick12').replaceChildren(...routes.map((r,i)=>new Option(defaults(r,i).name,i,false,i===active)));
+ fillHardware13();render12();$('compose12').showModal()
+};
+function fillHardware13(){
  $('hw12').replaceChildren();
  hardware12.forEach((pair,i)=>{
  let el=document.createElement('section');el.innerHTML='<label>'+['Intake','Shooter','Feeder'][i]+'<input style="width:175px"></label><label>Power<input type="number" step=".05"></label>';
  el.querySelectorAll('input').forEach((w,j)=>{w.value=pair[j];w.oninput=()=>{pair[j]=j?w.valueAsNumber:w.value;verify12()}});$('hw12').append(el)
- });render12();$('compose12').showModal()
+ })
 };
-$('drive12').onclick=()=>{routine12.push({r:JSON.parse(JSON.stringify(routes[+$('pick12').value])),t:[0,0,0,0]});render12()};
-$('idle12').onclick=()=>{routine12.push({r:null,t:[1,0,0,0]});render12()};
+$('drive12').onclick=()=>{if(routine12.length>=30){$('notice13').textContent='Remove a step before adding another. Limit 30.';return}routine12.push({r:JSON.parse(JSON.stringify(routes[+$('pick12').value])),t:[0,0,0,0]});render12()};
+$('idle12').onclick=()=>{if(routine12.length>=30){$('notice13').textContent='Remove a step before adding another. Limit 30.';return}routine12.push({r:null,t:[1,0,0,0]});render12()};
 $('get12').onclick=()=>{let s=verify12();if(s)download('ComposedAuto.java',s)};
-$('preview12').onclick=()=>{$('code12').textContent=verify12()||''};
+$('preview12').onclick=()=>{let src=verify12();if(src){$('code12').textContent=src;$('code12').scrollIntoView?.({block:'nearest'})}};$('backup13').onclick=()=>download('SyrupRoutine.json',JSON.stringify({format:'SyrupRoutine1',steps:routine12,hardware:hardware12},null,2));
+$('restore13').onclick=()=>$('routineFile13').click();
+function validate13(d){
+ if(d?.format!=='SyrupRoutine1'||!Array.isArray(d.steps)||d.steps.length>30||!Array.isArray(d.hardware)||d.hardware.length!==3)return false;
+ if(!d.hardware.every(a=>Array.isArray(a)&&a.length===2&&typeof a[0]==='string'&&a[0].length<=48&&(a[1]===null||Number.isFinite(a[1]))))return false;
+ return d.steps.every(s=>s&&Array.isArray(s.t)&&s.t.length===4&&s.t.every(t=>t===null||Number.isFinite(t))&&(s.r===null||s.r?.info&&projectOK([s.r])))
+}
+$('routineFile13').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{
+  if(file.size>2000000)throw Error();
+  let d=JSON.parse(await file.text());
+  if(!validate13(d))throw Error();
+  if(routine12.length&&!confirm('Replace the current Composer draft and motor settings? Your visualizer routes will stay unchanged.'))return;
+  routine12=d.steps;hardware12=d.hardware;fillHardware13();render12();$('notice13').textContent='Loaded routine. Review motor names and power before exporting.'
+ }catch{$('notice13').textContent='Choose a valid SyrupRoutine.json backup up to 2 MB. Your current draft is unchanged.'}
+};
 
+
+if(document.querySelectorAll){
+ const workspace=document.querySelector('main'),panels=[$('routes13'),$('point13')];
+ function pane13(idx){
+  workspace.dataset.pane=idx?'point':'routes';
+  panels.forEach((b,j)=>b.setAttribute('aria-pressed',idx===j));
+ }
+ panels.forEach((b,i)=>b.onclick=()=>pane13(i));
+ $('top13').onclick=()=>window.scrollTo(0,0);
+ for(let key of ['undo','redo']){
+  let original=$(key),mirror=$(key+'13');
+  mirror.onclick=()=>original.click();
+  let sync=()=>mirror.disabled=original.disabled;
+  new MutationObserver(sync).observe(original,{attributes:true,attributeFilter:['disabled']});sync()
+ }
+ $('tabs').addEventListener('click',e=>{if(e.target.closest('button'))pane13(1)});
+ field.addEventListener('pointerdown',e=>{if(e.target.dataset.i!=null||penMode)pane13(1)});
+ $('add').addEventListener('click',()=>pane13(1));
+ $('composer12').title='Build a routine with timed mechanism actions';
+ $('exportJava').title='Download route plans only. Use Composer for a full autonomous routine.';
+ let timeout13;
+ new MutationObserver(()=>{clearTimeout(timeout13);if($('status').textContent)timeout13=setTimeout(()=>$('status').textContent='',5200)}).observe($('status'),{childList:true});
+}
+
+window.addEventListener('hashchange',()=>{if(location.hash==='#compose'&&!$('compose12').open)$('composer12').click();if(location.hash==='#tutorial')$('tour10').click()});
+if(document.querySelectorAll)$('compose12').addEventListener('close',()=>{if(location.hash==='#compose')history.replaceState(null,'',location.pathname+location.search)});
 if(location.hash==='#compose')$('composer12').onclick();
+document.addEventListener('click',e=>{for(let menu of document.querySelectorAll('.suite13[open]'))if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let menu of document.querySelectorAll('.suite13[open]')){menu.open=false;menu.querySelector('summary').focus()}});
 </script>
 </html>

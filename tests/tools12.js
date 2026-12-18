@@ -3,6 +3,11 @@ document.addEventListener=()=>{};const window={addEventListener(){}},location={h
 eval(fs.readFileSync('web/editor.html','utf8').split('<script>')[1].split('</script>')[0]+`
 let r=JSON.parse(JSON.stringify(capture()));r.points=[[0,0,0],[10,0,0,3,0,7,0]];r.marks=[fresh(),fresh()];r.info.pins=[];
 let steps=[{r,t:[0,1,0,0]},{r:null,t:[.5,0,2,1]}];
+const backup={format:'SyrupRoutine1',steps,hardware:hardware12};
+assert(validate13(JSON.parse(JSON.stringify(backup))));
+assert(!validate13({...backup,steps:[{r,t:[null,1,'x',1]}]}));
+assert(!validate13({...backup,format:'unknown'}));
+assert(!validate13({...backup,hardware:[]}));
 let src=compile12(steps,hardware12);assert(src.includes('.cubic(')&&src.includes('@Disabled')&&!src.includes('NAMES12'));
 assert.throws(()=>compile12([...steps,steps[0]],hardware12));
 assert.throws(()=>compile12([{r,t:[0,1,1,1]}],hardware12));
