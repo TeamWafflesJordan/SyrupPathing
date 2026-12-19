@@ -38,9 +38,12 @@ article,details,article label,.grid,.grid>*,.grid input,.grid select{min-width:0
 .sheet .doc,.sheet .toc,.doc p,.doc li,.doc code{min-width:0;overflow-wrap:anywhere}
 .doc pre{overflow:auto;max-width:100%;white-space:pre;overflow-wrap:normal}
 @media(max-width:820px){.sheet{grid-template-columns:minmax(0,1fr);gap:0}.sheet .doc,.sheet .toc{width:100%;max-width:100%;box-sizing:border-box}.sheet .toc{position:static;padding:22px 0 0;max-height:32dvh}.doc ol,.doc ul{padding-left:1.3em}.doc h1{font-size:clamp(32px,7vw,46px)}}
-</style><div class="sub13"><a href="https://syruppathing.com/index.html?v=121"><img src="/drop-64.png" width="28" height="28" alt="">Syrup Pathing</a><details class="suite13"><summary>Tools</summary><div class="jump13"><a href="https://syruppathing.com/setup.html?v=121">Setup<small>Install the Android Studio project</small></a><a href="pilot.html?v=121" aria-current="page">Pilot<small>Configure and verify your robot</small></a><a href="editor.html?v=121">Visualizer<small>Draw and simulate routes</small></a><a href="editor.html?v=121#compose">Composer<small>Sequence drives and mechanisms</small></a><a href="live.html?v=121#replay">Replay<small>Review recorded driving errors</small></a><a href="https://syruppathing.com/docs.html?v=121">Java guide<small>Use the library in TeamCode</small></a><a href="https://syruppathing.com/tuning.html?v=121">Tuning<small>Run the calibration tests</small></a><a href="https://syruppathing.com/downloads.html?v=121">Downloads<small>Choose an installation method</small></a><a href="editor.html?v=121#tutorial">Tutorial<small>Learn the field controls</small></a><a href="https://syruppathing.com/index.html?v=121">Home<small>Syrup Pathing</small></a></div></details></div><header><h1>Syrup Pilot</h1><nav><a href="https://syruppathing.com/setup.html?v=121">Setup</a><a id="live" href="live.html?v=121#replay">Replay ↗</a></nav></header>
-<p id="where">On the Control Hub · 0.12 beta</p>
-<article><h2>01 &nbsp; Build your robot profile</h2>
+</style><div class="sub13"><a href="https://syruppathing.com/index.html?v=130"><img src="/drop-64.png" width="28" height="28" alt="">Syrup Pathing</a><details class="suite13"><summary>Tools</summary><div class="jump13"><button type="button" id="theme13">Use light theme</button><a href="https://syruppathing.com/setup.html?v=130">Setup<small>Install the Android Studio project</small></a><a href="pilot.html?v=130" aria-current="page">Pilot<small>Configure and verify your robot</small></a><a href="editor.html?v=130">Visualizer<small>Draw and simulate routes</small></a><a href="editor.html?v=130#compose">Composer<small>Sequence drives and mechanisms</small></a><a href="live.html?v=130#replay">Replay<small>Review recorded driving errors</small></a><a href="https://syruppathing.com/docs.html?v=130">Java guide<small>Use the library in TeamCode</small></a><a href="https://syruppathing.com/tuning.html?v=130">Tuning<small>Run the calibration tests</small></a><a href="https://syruppathing.com/downloads.html?v=130">Downloads<small>Choose an installation method</small></a><a href="editor.html?v=130#tutorial">Tutorial<small>Learn the field controls</small></a><a href="https://syruppathing.com/index.html?v=130">Home<small>Syrup Pathing</small></a><a href="https://github.com/TeamWafflesJordan/SyrupPathing/issues">Team support ↗<small>Questions and bug reports</small></a></div></details></div><header><h1>Syrup Pilot</h1><nav><a href="https://syruppathing.com/setup.html?v=130">Setup</a><a id="live" href="live.html?v=130#replay">Replay ↗</a></nav></header>
+<p id="where">On the Control Hub · 0.13 beta</p>
+<article><h2>Choose your tracking hardware</h2><select id="sensor13" aria-label="Localization source"><option>Pinpoint · two pods</option><option>SparkFun OTOS</option><option>Drive encoders + IMU</option><option>Two dead wheels + IMU</option><option>Three dead wheels</option></select><p id="steps13"></p>
+ <details><summary>Hand test · check signs and scale</summary>
+ <p>With motor power off and tracking initialized, zero the pose before each test. Move forward 12 inches, left 12 inches and rotate 90° counterclockwise separately. Enter the resulting X, Y and heading changes.</p>
+ <div id="checks13" class="grid"></div><p id="signs13" role="status" style="white-space:pre-line"></p></details></article><article><h2>01 &nbsp; Build your robot profile</h2>
 <p>Mecanum · goBILDA Pinpoint · two pods. Match names to the Control Hub configuration. Reverse means the corresponding motor or encoder reads in the opposite direction.</p>
 <form id="profile12"><div class="grid" id="names12"></div>
 <label>Pod type <select name="pod"><option value="bar">4-Bar</option><option value="swing">Swingarm</option></select></label>
@@ -67,6 +70,22 @@ article,details,article label,.grid,.grid>*,.grid input,.grid select{min-width:0
 <article><h2>Field benchmarks</h2><p>Use identical starts, targets and limits for every library. Record absolute errors measured independently at rest. Include failed attempts. Each group targets 20 trials. Recovery time is optional. Never push a moving robot.</p>
 <form id="entry"><div class="grid"><label>Library<select id="lib"><option>Syrup</option><option>Pedro</option><option>Road Runner</option></select></label><label>Route<select id="path"><option>Straight 12</option><option>Strafe 12</option><option>Curve 12</option><option>Recovery</option></select></label><label>Result<select id="outcome"><option>Completed</option><option>Failed</option></select></label></div>
 <div id="metrics" class="grid"></div><br><button class="main">Record trial</button></form><div id="bench"></div><nav><button id="undo">Undo last</button><button id="csv">Save CSV</button><button id="clear">Clear trials</button></nav><small id="storage">Stored in this browser only. Download records before changing devices.</small></article>
+<style>
+.card13{padding:18px;border:1px solid #72728470;border-radius:16px;margin:20px 0}.card13 label{display:block;margin:12px 0}.card13 select{max-width:100%;padding:9px;background:#242431;color:#fff;border-radius:8px}
+#theme13{display:block;text-align:left;width:100%;padding:11px 12px;color:#ffcc71;background:transparent;font:600 14px system-ui;border:1px solid #8885;border-radius:8px;cursor:pointer}
+.doc th,.doc td{padding:10px;text-align:left;border-bottom:1px solid #90909f55}
+html.sun{color-scheme:light;--surface:#fff;--edge:#d2d4db;--rule:#d2d4db;--muted:#51566a;--gold:#9b5200}
+.sun body,.sun .hero-bg,.sun main:not(.hero),.sun .sheet,.sun .bar,.sun header,.sun footer{background:#f4f5fa!important;color:#202232!important}
+.sun :is(h1,h2,h3,h4,label,p,li,summary,small,output,.brand,.links,.links a,.links a:hover,.release,.caption,.kicker,.doc,.textlink,.btn,.tool strong,.tool span,#status13,#event,#instant,#readout,.inner,.pad,.toc a,.info,.info a){color:#2c3045!important}
+.sun a,.sun h1 span,.sun .links a[aria-current],.sun #class13 a,.sun .hero h1 em,.sun .tool small{color:#934600!important}
+.sun :is(article,aside,.tool,.card13,details,.suite13 .jump13,.menu>div,.inner,.pad,dialog,#compose12,#compose12 article,.sub13,.panel13,.bar .links,.toc,.demo,.row section,.links,.end,#hits,#findHits a){background:#fff!important;border-color:#d7d9e0!important;color:#26283a!important}
+.sun :is(button,summary,input,textarea,select,.btn,pre,code,.searchOpen,.suite13 summary,.menu a,.menu button,.suite13 .jump13 a,#compose12 button,#compose12 input,#compose12 select,#compose12 pre,#theme13){color:#28293b!important;background:#edeff5!important;border-color:#ccd0dc!important}
+.sun :is(button:hover,.btn:hover,button[aria-pressed=true],.gold,.primary,#play,#tabs .active,#compose12 .gold,.suite13 .jump13 a:hover){color:#332009!important;background:#ffce77!important}
+.sun :is(.stage,.zoom,.tools:not(.wrap),#view13,#lesson){background:#272733!important;color:#fff!important}
+.sun :is(#view13 small,#lesson p,#lesson h3,#lesson small,#warning,#status,#inkHint){color:#fff!important}
+.sun #compose12 :is(p,small,label,output){color:#47485b!important}
+.sun #bench td{color:#232836}
+</style>
 <script>
 const remote=true,$=id=>document.getElementById(id),key='syrup-pilot-11';
 let trials=[],checked=[];
@@ -89,7 +108,7 @@ function checklist(){
 function progress(){let n=checked.filter(Boolean).length;$('bar').value=n;$('title').textContent='Calibration · '+n+' / 7 reviewed'}
 $('notes').oninput=save;$('reset').onclick=()=>{checked=[];checklist();save()};checklist();
 async function refresh(){
- if(remote){$('live').href='live.html?v=121#replay';$('where').textContent='Practice planner · Open http://192.168.43.1:8080/pilot on the robot network for saved measurements.';$('refresh').hidden=true;$('result').textContent='Offline planner · No hub readings';return}
+ if(remote){$('live').href='live.html?v=130#replay';$('where').textContent='Practice planner · Open http://192.168.43.1:8080/pilot on the robot network for saved measurements.';$('refresh').hidden=true;$('result').textContent='Offline planner · No hub readings';return}
  try{let r=await fetch('/syrup-results',{cache:'no-store'});if(!r.ok)throw Error();$('result').textContent=(await r.text())||'No saved results yet.'}catch{$('result').textContent='Hub offline. Reconnect and refresh.'}
 }
 $('refresh').onclick=refresh;refresh();
@@ -170,4 +189,18 @@ $('back12').onclick=()=>{tests12.pop();evaluate12()};
 evaluate12();
 document.addEventListener('click',e=>{for(let menu of document.querySelectorAll('.suite13[open]'))if(!menu.contains(e.target)||e.target.closest('a'))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let menu of document.querySelectorAll('.suite13[open]')){menu.open=false;menu.querySelector('summary').focus()}});
+const hints13=['Use RobotConfig below, then Pose check and Hand pivot.','Use SensorAuto.Source.OTOS. Set mounting offset and calibrated scalars. Calibrate while stationary.','Use SensorAuto.Source.DRIVE_IMU. Set hub orientation, ticks per inch and lateral scale.','Use SensorAuto.Source.TWO_IMU. Set parallel and perpendicular encoder names, ticks per inch, offsets and hub orientation.','Use SensorAuto.Source.THREE. Check that LEFT_Y exceeds RIGHT_Y, then set SIDE_X and ticks per inch.'];
+ $('sensor13').onchange=()=>{let i=$('sensor13').selectedIndex;$('steps13').textContent=hints13[i]+(i?' Use the disabled SensorAuto example in Quickstart. The generator, powered tests and Composer below still target Pinpoint.':'')};
+ $('sensor13').onchange();
+ $('checks13').innerHTML=['Forward X','Left Y','Turn °'].map(label=>'<label>'+label+'<input type="number" step="any"></label>').join('');
+ $('checks13').oninput=()=>{$('signs13').textContent=Array.from($('checks13').querySelectorAll('input'),(el,i)=>{
+ let goal=i===2?90:12,v=el.valueAsNumber;
+ return ['Forward','Left','Turn'][i]+' · '+(!Number.isFinite(v)?'Pending':Math.abs(v)<goal*.05?'No movement. Check wiring or axis.':v<0?'Sign reversed. Check direction and mapping.':Math.abs(v-goal)>(i===2?3:1)?'Check scale, mounting and slip.':'Within test tolerance.')
+ }).join('\n')};
+ if(document.documentElement&&document.querySelectorAll){
+ const root13=document.documentElement,button13=document.getElementById('theme13');
+ function theme13(day){root13.classList.toggle('sun',day);button13.textContent=day?'Use dark theme':'Use light theme';try{localStorage.setItem('syrup-theme',day?'light':'dark')}catch{}}
+ try{theme13(localStorage.getItem('syrup-theme')==='light')}catch{theme13(false)}
+ button13.onclick=()=>theme13(!root13.classList.contains('sun'));
+}
 </script></html>

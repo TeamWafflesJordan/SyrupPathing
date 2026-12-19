@@ -2,6 +2,8 @@ const fs=require('fs'),nodes={},document={getElementById:id=>nodes[id]??={style:
 document.addEventListener=()=>{};const window={addEventListener(){}},location={hash:''},MutationObserver=class{observe(){}},localStorage={getItem(){return null},setItem(){}}
 eval(fs.readFileSync('web/editor.html','utf8').split('<script>')[1].split('</script>')[0]+`
 let r=JSON.parse(JSON.stringify(capture()));r.points=[[0,0,0],[10,0,0,3,0,7,0]];r.marks=[fresh(),fresh()];r.info.pins=[];
+assert(estimate13(r)>0);
+assert.equal(estimate13(null),0);
 let steps=[{r,t:[0,1,0,0]},{r:null,t:[.5,0,2,1]}];
 const backup={format:'SyrupRoutine1',steps,hardware:hardware12};
 assert(validate13(JSON.parse(JSON.stringify(backup))));
@@ -25,3 +27,8 @@ let report=analyse12([[0,0,0,179,0,0,-179],[50,3,0,0,0,0,0],[100,4,0,0,0,0,0],[1
 assert.equal(report.parts.length,2);assert.equal(report.parts[0].i,2);assert.equal(report.parts[1].i,4);
 `);
 console.log('Composer, Pilot, Replay checks passed')
+
+eval('function diagnose13'+script12('live').split('function diagnose13')[1].split('let reference13')[0]+`
+let d=diagnose13([[0,0,0,0,0,0,0,12],[100,2,0,0,1,0,0,11],[200,2.2,0,8,1,0,0,11]]);
+assert(d.over>1&&d.turn===8&&d.tips.length>=3);
+`);
