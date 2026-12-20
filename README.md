@@ -1,6 +1,6 @@
-# Syrup Pathing · 0.11 beta
+# Syrup Pathing · 0.13 beta
 
-A Java follower, field editor and supervised calibration tools for FTC mecanum robots. **Experimental.** Android builds and software simulations have passed. Robot accuracy, live hub behavior and hardware safety still need field testing.
+Syrup Pathing includes a Java path follower, a field editor, and supervised calibration tools for FTC mecanum robots. New to Syrup? Start with [Syrup Quickstart](https://github.com/TeamWafflesJordan/SyrupQuickstart), the complete Android Studio project. This is an experimental beta: Android builds and simulations have passed, but robot accuracy, Control Hub behavior, and hardware safety still need field testing.
 
 [Visualizer](https://syruppathing.com/editor) · [Tutorial](https://syruppathing.com/editor.html#tutorial) · [Setup](https://syruppathing.com/setup.html) · [Tuning](https://syruppathing.com/tuning.html) · [Downloads](https://syruppathing.com/downloads.html)
 
