@@ -20,6 +20,15 @@ public class TuneTest {
   for(int j=0;j<2;j++)for(int i=0;i<3;i++)m.add(j,4.2,7.2,10.2,.45,.7,.95,i==2?15:11.2);
   check(m.count[0]+m.count[1]==6&&m.result()==null);
   System.out.println("Rejected outlier set");
+  check(m.report("test").contains("FAIL (limit 40%)"));
+  TuneModel retry=new TuneModel();
+  for(int i=0;i<3;i++){check(retry.add(0,3,5.5,8,.45,.70,.95,8.3).equals("Accepted"));retry.battery(0,12.2);}
+  for(double brake:new double[]{.10,.30,.50}){check(retry.add(1,3,5.5,8,.45,.70,.95,8+brake).equals("Accepted"));retry.battery(1,12.2);}
+  check(retry.result()==null&&retry.report("test").contains("FAIL (limit 40%)"));
+  retry.retryAxis(1);check(retry.count[0]==3&&retry.count[1]==0);
+  for(int i=0;i<3;i++){check(retry.add(1,3,5.5,8,.45,.70,.95,8.3).equals("Accepted"));retry.battery(1,12.2);}
+  check(retry.result()!=null&&retry.report("test").contains("REF_VOLTS"));
+  System.out.println("Selective axis retry: PASSED");
   Trials t=new Trials();for(double score:new double[]{2,1,.1,1,1.1,2.1})t.accept(score);check(t.best()==1);System.out.println(t.report());
   Trials bad=new Trials();for(double score:new double[]{1,1,1,3,3,3})bad.accept(score);check(bad.best()==-1);
  }
